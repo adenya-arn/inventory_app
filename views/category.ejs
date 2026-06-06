@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category Items</title>
+  </head>
+  <body>
+    <h1>Category Items</h1>
+
+    <% if (items.length === 0) { %>
+      <p>No items found in this category.</p>
+    <% } else { %>
+      <ul>
+        <% items.forEach(item => { %>
+          <li>
+            <a href="/items/<%= item.id %>">
+              <%= item.name %>
+            </a>
+            - Ksh <%= item.price %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <hr />
+
+    <a href="/">Back Home</a>
+  </body>
+</html>
