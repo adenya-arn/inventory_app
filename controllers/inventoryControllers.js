@@ -3,6 +3,7 @@ import {
   getItemsByCategory,
   getItemById,
   createCategory,
+  createItem,
 } from "../db/queries.js";
 
 export async function getHomePage(req, res) {
@@ -39,6 +40,22 @@ export async function createCategoryPost(req, res) {
   const { name } = req.body;
 
   await createCategory(name);
+
+  res.redirect("/");
+}
+
+export async function createItemGet(req, res) {
+  const categories = await getAllCategories();
+
+  res.render("itemForm", {
+    categories,
+  });
+}
+
+export async function createItemPost(req, res) {
+  const { name, description, price, quantity, category_id } = req.body;
+
+  await createItem(name, description, price, quantity, category_id);
 
   res.redirect("/");
 }

@@ -41,3 +41,20 @@ export async function createCategory(name) {
     [name],
   );
 }
+
+export async function createItem(
+  name,
+  description,
+  price,
+  quantity,
+  categoryId,
+) {
+  await pool.query(
+    `
+    INSERT INTO items
+    (name, description, price, quantity, category_id)
+    VALUES ($1, $2, $3, $4, $5)
+    `,
+    [name, description, price, quantity, categoryId],
+  );
+}
