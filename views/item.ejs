@@ -16,6 +16,14 @@
 
     <hr />
 
+    <form action="/items/<%= item.id %>/delete" method="POST">
+      <button type="submit" onclick="return confirm('Delete this item?');">
+        Delete Item
+      </button>
+    </form>
+
+    <hr />
+
     <a href="/">Back to Categories</a>
   </body>
 </html>

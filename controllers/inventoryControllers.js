@@ -5,6 +5,9 @@ import {
   createCategory,
   createItem,
   updateItem,
+  deleteItem,
+  getCategoryById,
+  updateCategory,
 } from "../db/queries.js";
 
 export async function getHomePage(req, res) {
@@ -82,4 +85,26 @@ export async function updateItemPost(req, res) {
   );
 
   res.redirect(`/items/${req.params.id}`);
+}
+
+export async function deleteItemPost(req, res) {
+  await deleteItem(req.params.id);
+
+  res.redirect("/");
+}
+
+export async function getEditCategoryForm(req, res) {
+  const category = await getCategoryById(req.params.id);
+
+  res.render("editCategory", {
+    category,
+  });
+}
+
+export async function updateCategoryPost(req, res) {
+  const { name } = req.body;
+
+  await updateCategory(req.params.id, name);
+
+  res.redirect("/");
 }
