@@ -58,3 +58,26 @@ export async function createItem(
     [name, description, price, quantity, categoryId],
   );
 }
+
+export async function updateItem(
+  id,
+  name,
+  description,
+  price,
+  quantity,
+  categoryId,
+) {
+  await pool.query(
+    `
+    UPDATE items
+    SET
+      name = $1,
+      description = $2,
+      price = $3,
+      quantity = $4,
+      category_id = $5
+    WHERE id = $6
+    `,
+    [name, description, price, quantity, categoryId, id],
+  );
+}

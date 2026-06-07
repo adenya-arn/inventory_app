@@ -4,6 +4,7 @@ import {
   getItemById,
   createCategory,
   createItem,
+  updateItem,
 } from "../db/queries.js";
 
 export async function getHomePage(req, res) {
@@ -58,4 +59,27 @@ export async function createItemPost(req, res) {
   await createItem(name, description, price, quantity, category_id);
 
   res.redirect("/");
+}
+
+export async function getEditItemForm(req, res) {
+  const item = await getItemById(req.params.id);
+
+  res.render("editItem", {
+    item,
+  });
+}
+
+export async function updateItemPost(req, res) {
+  const { name, description, price, quantity, category_id } = req.body;
+
+  await updateItem(
+    req.params.id,
+    name,
+    description,
+    price,
+    quantity,
+    category_id,
+  );
+
+  res.redirect(`/items/${req.params.id}`);
 }
