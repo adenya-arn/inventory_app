@@ -132,3 +132,13 @@ export async function countItemsInCategory(categoryId) {
 
   return rows[0].count;
 }
+
+export async function deleteCategory(categoryId) {
+  await pool.query(
+    `
+    DELETE FROM categories
+    WHERE id = $1
+    `,
+    [categoryId],
+  );
+}

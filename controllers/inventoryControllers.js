@@ -8,6 +8,8 @@ import {
   deleteItem,
   getCategoryById,
   updateCategory,
+  countItemsInCategory,
+  deleteCategory,
 } from "../db/queries.js";
 
 export async function getHomePage(req, res) {
@@ -105,6 +107,22 @@ export async function updateCategoryPost(req, res) {
   const { name } = req.body;
 
   await updateCategory(req.params.id, name);
+
+  res.redirect("/");
+}
+
+export async function deleteCategoryPost(req, res) {
+  const categoryId = req.params.id;
+
+  const itemCount = await countItemsInCategory(categoryId);
+
+  if (Number(itemCount) > 0) {
+    return res.render("error", {
+      message: "Cannot delete category because it still contains items.",
+    });
+  }
+
+  await deleteCategory(categoryId);
 
   res.redirect("/");
 }

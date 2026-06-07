@@ -12,6 +12,7 @@ import {
   deleteItemPost,
   getEditCategoryForm,
   updateCategoryPost,
+  deleteCategoryPost,
 } from "../controllers/inventoryControllers.js";
 
 const indexRouter = Router();
@@ -39,5 +40,7 @@ indexRouter.post("/items/:id/delete", deleteItemPost);
 indexRouter.get("/categories/:id/edit", getEditCategoryForm);
 
 indexRouter.post("/categories/:id/edit", updateCategoryPost);
+
+indexRouter.post("/categories/:id/delete", deleteCategoryPost);
 
 export default indexRouter;

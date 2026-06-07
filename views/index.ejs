@@ -19,15 +19,24 @@
 
 <ul>
   <% categories.forEach(category => { %>
-    <li>
-      <a href="/categories/<%= category.id %>">
-        <%= category.name %>
-      </a>
+<li>
+  <a href="/categories/<%= category.id %>">
+    <%= category.name %>
+  </a>
 
-      <a href="/categories/<%= category.id %>/edit">
-        Edit
-      </a>
-    </li>
+  <form
+    action="/categories/<%= category.id %>/delete"
+    method="POST"
+    style="display:inline;"
+  >
+    <button
+      type="submit"
+      onclick="return confirm('Delete this category?')"
+    >
+      Delete
+    </button>
+  </form>
+</li>
   <% }) %>
 </ul>
 </body>
