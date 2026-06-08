@@ -1,3 +1,5 @@
+import { body, validationResult } from "express-validator";
+
 import {
   getAllCategories,
   getItemsByCategory,
@@ -11,6 +13,27 @@ import {
   countItemsInCategory,
   deleteCategory,
 } from "../db/queries.js";
+
+export const validateItem = [
+  body("name").trim().notEmpty().withMessage("Item name is required"),
+
+  body("price")
+    .isFloat({ min: 0 })
+    .withMessage("Price must be a positive number"),
+
+  body("quantity")
+    .isInt({ min: 0 })
+    .withMessage("Quantity must be 0 or greater"),
+];
+
+export const validateCategory = [
+  body("name")
+    .trim()
+    .notEmpty()
+    .withMessage("Category name is required")
+    .isLength({ min: 2, max: 50 })
+    .withMessage("Category name must be between 2 and 50 characters"),
+];
 
 export async function getHomePage(req, res) {
   const categories = await getAllCategories();
@@ -41,8 +64,15 @@ export async function getItem(req, res) {
 export function createCategoryGet(req, res) {
   res.render("categoryForm");
 }
-
 export async function createCategoryPost(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).render("categoryForm", {
+      errors: errors.array(),
+    });
+  }
+
   const { name } = req.body;
 
   await createCategory(name);
@@ -59,6 +89,17 @@ export async function createItemGet(req, res) {
 }
 
 export async function createItemPost(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const categories = await getAllCategories();
+
+    return res.status(400).render("itemForm", {
+      categories,
+      errors: errors.array(),
+    });
+  }
+
   const { name, description, price, quantity, category_id } = req.body;
 
   await createItem(name, description, price, quantity, category_id);
@@ -75,6 +116,17 @@ export async function getEditItemForm(req, res) {
 }
 
 export async function updateItemPost(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const item = await getItemById(req.params.id);
+
+    return res.status(400).render("editItem", {
+      item,
+      errors: errors.array(),
+    });
+  }
+
   const { name, description, price, quantity, category_id } = req.body;
 
   await updateItem(
@@ -104,6 +156,17 @@ export async function getEditCategoryForm(req, res) {
 }
 
 export async function updateCategoryPost(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const category = await getCategoryById(req.params.id);
+
+    return res.status(400).render("editCategory", {
+      category,
+      errors: errors.array(),
+    });
+  }
+
   const { name } = req.body;
 
   await updateCategory(req.params.id, name);
