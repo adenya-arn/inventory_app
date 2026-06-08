@@ -1,43 +1,52 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Electronics Store</title>
+  <meta charset="UTF-8" />
+  <title>Electronics Store</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
+  <div class="container">
 
-<h1>Electronics Store</h1>
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="title">Electronics Store</h1>
 
-<a href="/categories/new">
-  Add Category
-</a>
+      <div class="actions">
+        <a class="btn primary" href="/categories/new">+ Add Category</a>
+        <a class="btn primary" href="/items/new">+ Add Item</a>
+      </div>
+    </header>
 
-<br>
+    <hr />
 
-<a href="/items/new">
-  Add Item
-</a>
+    <!-- CATEGORY GRID -->
+    <section class="category-section">
+      <h2>Categories</h2>
 
-<ul>
-  <% categories.forEach(category => { %>
-<li>
-  <a href="/categories/<%= category.id %>">
-    <%= category.name %>
-  </a>
+      <ul class="category-grid">
+        <% categories.forEach(category => { %>
+          <li class="category-card">
 
-  <form
-    action="/categories/<%= category.id %>/delete"
-    method="POST"
-    style="display:inline;"
-  >
-    <button
-      type="submit"
-      onclick="return confirm('Delete this category?')"
-    >
-      Delete
-    </button>
-  </form>
-</li>
-  <% }) %>
-</ul>
+            <a class="category-link" href="/categories/<%= category.id %>">
+              <%= category.name %>
+            </a>
+
+            <div class="category-actions">
+              <form action="/categories/<%= category.id %>/delete" method="POST">
+                <button class="btn danger" type="submit"
+                  onclick="return confirm('Delete this category?')">
+                  Delete
+                </button>
+              </form>
+            </div>
+
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+  </div>
 </body>
 </html>
