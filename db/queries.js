@@ -22,13 +22,16 @@ export async function getItemsByCategory(categoryId) {
 
   return rows;
 }
-
 export async function getItemById(id) {
   const { rows } = await pool.query(
     `
-    SELECT *
+    SELECT
+      items.*,
+      categories.name AS category_name
     FROM items
-    WHERE id = $1
+    LEFT JOIN categories
+      ON items.category_id = categories.id
+    WHERE items.id = $1
     `,
     [id],
   );
