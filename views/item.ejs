@@ -1,32 +1,47 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <link rel="stylesheet" href="/styles.css" />
     <title><%= item.name %></title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <p>Category: <%= item.category_name %></p>
+    <div class="container">
+      <div class="card item-details">
+        <h1><%= item.name %></h1>
 
-    <h1><%= item.name %></h1>
+        <p>
+          <strong>Price:</strong>
+          Ksh <%= item.price %>
+        </p>
 
-    <p>Price: Ksh <%= item.price %></p>
+        <p>
+          <strong>Quantity:</strong>
+          <%= item.quantity %>
+        </p>
 
-    <p>Description: <%= item.description %></p>
+        <p>
+          <strong>Description:</strong>
+          <%= item.description %>
+        </p>
 
-    <hr />
+        <div class="card-actions">
+          <a class="btn-small" href="/items/<%= item.id %>/edit"> Edit </a>
 
-    <a href="/items/<%= item.id %>/edit"> Edit Item </a>
+          <form action="/items/<%= item.id %>/delete" method="POST">
+            <button
+              class="btn-danger"
+              type="submit"
+              onclick="return confirm('Delete this item?');"
+            >
+              Delete
+            </button>
+          </form>
+        </div>
+      </div>
 
-    <hr />
+      <br />
 
-    <form action="/items/<%= item.id %>/delete" method="POST">
-      <button type="submit" onclick="return confirm('Delete this item?');">
-        Delete Item
-      </button>
-    </form>
-
-    <hr />
-
-    <a href="/">Back to Categories</a>
+      <a class="btn" href="/">Back Home</a>
+    </div>
   </body>
 </html>

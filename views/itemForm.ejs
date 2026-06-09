@@ -9,13 +9,19 @@
 <h1>Create Item</h1>
 
 <% if (locals.errors) { %>
-  <ul>
-    <% errors.forEach(error => { %>
-      <li><%= error.msg %></li>
-    <% }) %>
-  </ul>
+
+<div class="error-box">
+
+  <% errors.forEach(error => { %>
+    <p><%= error.msg %></p>
+  <% }) %>
+
+</div>
+
 <% } %>
 
+<div class="container">
+  <div class="form-card">
 <form action="/items/new" method="POST">
 
   <div>
@@ -91,6 +97,9 @@
   </button>
 
 </form>
+
+</div>
+</div>
 
 <br>
 

@@ -12,17 +12,25 @@
     <% if (items.length === 0) { %>
       <p>No items found in this category.</p>
     <% } else { %>
-      <ul>
-        <% items.forEach(item => { %>
-          <li>
-            <a href="/items/<%= item.id %>">
-              <%= item.name %>
-            </a>
-            - Ksh <%= item.price %>
-            <!-- <%= item.id %> -->
-          </li>
-        <% }) %>
-      </ul>
+    <div class="item-grid">
+
+<% items.forEach(item => { %>
+
+  <div class="card">
+
+    <h3>
+      <a href="/items/<%= item.id %>">
+        <%= item.name %>
+      </a>
+    </h3>
+
+    <p>Ksh <%= item.price %></p>
+
+  </div>
+
+<% }) %>
+
+</div>
     <% } %>
 
     <hr />

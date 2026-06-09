@@ -1,52 +1,71 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8" />
   <title>Electronics Store</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
+
   <div class="container">
 
-    <!-- HEADER -->
-    <header class="header">
-      <h1 class="title">Electronics Store</h1>
-
-      <div class="actions">
-        <a class="btn primary" href="/categories/new">+ Add Category</a>
-        <a class="btn primary" href="/items/new">+ Add Item</a>
-      </div>
+    <header class="hero">
+      <h1>Electronics Store</h1>
+      <p>Inventory Management System</p>
     </header>
 
-    <hr />
+    <div class="actions">
+      <a class="btn" href="/categories/new">
+        Add Category
+      </a>
 
-    <!-- CATEGORY GRID -->
-    <section class="category-section">
-      <h2>Categories</h2>
+      <a class="btn" href="/items/new">
+        Add Item
+      </a>
+    </div>
 
-      <ul class="category-grid">
-        <% categories.forEach(category => { %>
-          <li class="category-card">
+    <h2>Categories</h2>
 
-            <a class="category-link" href="/categories/<%= category.id %>">
+    <div class="category-grid">
+      <% categories.forEach(category => { %>
+
+        <div class="card">
+
+          <h3>
+            <a href="/categories/<%= category.id %>">
               <%= category.name %>
             </a>
+          </h3>
 
-            <div class="category-actions">
-              <form action="/categories/<%= category.id %>/delete" method="POST">
-                <button class="btn danger" type="submit"
-                  onclick="return confirm('Delete this category?')">
-                  Delete
-                </button>
-              </form>
-            </div>
+          <div class="card-actions">
 
-          </li>
-        <% }) %>
-      </ul>
-    </section>
+            <a
+              class="btn-small"
+              href="/categories/<%= category.id %>/edit"
+            >
+              Edit
+            </a>
+
+            <form
+              action="/categories/<%= category.id %>/delete"
+              method="POST"
+            >
+              <button
+                class="btn-danger"
+                type="submit"
+                onclick="return confirm('Delete this category?')"
+              >
+                Delete
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+
+      <% }) %>
+    </div>
 
   </div>
+
 </body>
 </html>

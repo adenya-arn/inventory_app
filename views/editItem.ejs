@@ -5,40 +5,50 @@
     <title>Edit Item</title>
   </head>
   <body>
-    <h1>Edit Item</h1>
+    <div class="container">
+      <div class="form-card">
+        <h1>Edit Item</h1>
 
-    <form action="/items/<%= item.id %>/edit" method="POST">
-      <div>
-        <label>Name</label>
-        <input type="text" name="name" value="<%= item.name %>" required />
+        <form action="/items/<%= item.id %>/edit" method="POST">
+          <div>
+            <label>Name</label>
+            <input type="text" name="name" value="<%= item.name %>" required />
+          </div>
+
+          <div>
+            <label>Description</label>
+            <input
+              type="text"
+              name="description"
+              value="<%= item.description %>"
+              required
+            />
+          </div>
+
+          <div>
+            <label>Price</label>
+            <input
+              type="number"
+              name="price"
+              value="<%= item.price %>"
+              required
+            />
+          </div>
+
+          <div>
+            <label>Quantity</label>
+            <input
+              type="number"
+              name="quantity"
+              value="<%= item.quantity %>"
+              required
+            />
+          </div>
+
+          <button type="submit">Update Item</button>
+        </form>
+        <a href="/" class="btn-secondary"> Back Home </a>
       </div>
-
-      <div>
-        <label>Description</label>
-        <input
-          type="text"
-          name="description"
-          value="<%= item.description %>"
-          required
-        />
-      </div>
-
-      <div>
-        <label>Price</label>
-        <input type="number" name="price" value="<%= item.price %>" required />
-      </div>
-
-      <div>
-        <label>Quantity</label>
-        <input
-          type="number"
-          name="quantity"
-          value="<%= item.quantity %>"
-          required
-        />
-      </div>
-
-      <button type="submit">Update Item</button>
-    </form>
+    </div>
   </body>
 </html>
